@@ -1,9 +1,15 @@
-{{ $image := .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) }}
+{{ $dest := .Destination | safeURL }}
+{{ $ext := lower (path.Ext $dest) }}
+{{ $isRaster := in (slice ".jpg" ".jpeg" ".png" ".gif" ".webp") $ext }}
+{{ $res := "" }}
+{{ if $isRaster }}
+  {{ $res = .Page.Resources.Get $dest }}
+{{ end }}
 {{ if .Title }}
   <figure>
-    <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" />
+    <img src="{{ $dest }}" alt="{{ .Text }}" loading="lazy" decoding="async"{{ with $res }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} />
     <figcaption>{{ .Title }}</figcaption>
   </figure>
 {{ else }}
-  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" />
+  <img src="{{ $dest }}" alt="{{ .Text }}" loading="lazy" decoding="async"{{ with $res }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} />
 {{ end }}
