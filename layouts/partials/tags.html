@@ -5,7 +5,7 @@
       {{ with $.Site.GetPage (printf "tags/%s" .) }}
       <li class="tag__item">
         <a class="tag__link" href="{{ .RelPermalink }}"
-          >{{ .Title | humanize }}</a
+          >{{ .LinkTitle }}</a
         >
       </li>
       {{ end }}
