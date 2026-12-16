@@ -9,14 +9,15 @@
       <a
         class="social-icons__link"
         title="{{ . }}"
+        aria-label="{{ . }}"
         href="{{ index $currentPage.Site.Params $icon }}"
         target="_blank"
         rel="me noopener"
       >
-        <div
+        <span
           class="social-icons__icon"
-          style="background-image: url('{{ print "svg/" $icon ".svg" | absURL }}')"
-        ></div>
+          style="-webkit-mask-image: url('{{ print "svg/" $icon ".svg" | relURL }}'); mask-image: url('{{ print "svg/" $icon ".svg" | relURL }}')"
+        ></span>
       </a>
     {{ end }}
   {{ end }}
