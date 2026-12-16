@@ -13,7 +13,7 @@ body.dark-mode main {
 
 /* Dark mode navbar */
 body.dark-mode .navbar {
-  background: #1a1a1a;
+  background: $bg-dark-navbar;
 }
 
 body.dark-mode .name {
@@ -24,13 +24,16 @@ body.dark-mode .navbar__right a {
   color: $color-dark-text;
 }
 
-body.dark-mode .navbar__right a:hover {
+body.dark-mode .navbar__right a:hover,
+body.dark-mode .navbar__left a:hover,
+body.dark-mode .navbar a:hover,
+body.dark-mode .nav-link:hover {
   color: $color-yellow;
 }
 
 /* Dark mode footer */
 body.dark-mode .footer {
-  background: #1a1a1a;
+  background: $bg-dark-footer;
 }
 
 body.dark-mode .footer__container {
@@ -48,13 +51,13 @@ body.dark-mode .content {
 
 /* Dark mode links */
 body.dark-mode a {
-  color: #8ab4f8;
+  color: $color-dark-link;
 }
 
 /* Dark mode titles */
 body.dark-mode .title,
 body.dark-mode h3 a.title {
-  color: #8ab4f8;
+  color: $color-dark-link;
 }
 
 body.dark-mode .summary {
@@ -92,7 +95,7 @@ body.dark-mode pre {
 }
 
 body.dark-mode code {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: $overlay-light;
 }
 
 /* Dark mode blockquote */
@@ -101,11 +104,11 @@ body.dark-mode blockquote {
 }
 
 body.dark-mode blockquote::before {
-  color: #555;
+  color: $color-dark-quote;
 }
 
 body.dark-mode blockquote p {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: $overlay-lighter;
 }
 
 /* Dark mode table */
@@ -115,23 +118,23 @@ body.dark-mode table thead {
 
 body.dark-mode table th,
 body.dark-mode table td {
-  border-color: #444;
+  border-color: $color-dark-border;
 }
 
 /* Dark mode tag badges */
 body.dark-mode .tag__link,
 body.dark-mode .tag__link__list {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ccc;
+  background: $overlay-light;
+  color: $color-dark-tag;
 }
 
 body.dark-mode .tag__link:hover,
 body.dark-mode .tag__link__list:hover {
-  background: rgba(231, 163, 57, 0.2);
+  background: $overlay-yellow;
 }
 
 body.dark-mode .tag__selected {
-  background: rgba(231, 163, 57, 0.2);
+  background: $overlay-yellow;
 }
 
 /* Dark mode pagination */
@@ -139,7 +142,7 @@ body.dark-mode .pagination__item {
   color: $color-dark-text;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: $overlay-lighter;
   }
 }
 
@@ -153,19 +156,19 @@ body.dark-mode .pagination__title {
 
 /* Dark mode info blocks */
 body.dark-mode .block.info {
-  background-color: rgba(0, 188, 212, 0.15);
+  background-color: $overlay-info;
 }
 
 body.dark-mode .block.warning {
-  background-color: rgba(255, 152, 0, 0.15);
+  background-color: $overlay-warning;
 }
 
 body.dark-mode .block.error {
-  background-color: rgba(244, 67, 54, 0.15);
+  background-color: $overlay-error;
 }
 
 body.dark-mode .block.normal {
-  background-color: rgba(155, 155, 155, 0.15);
+  background-color: $overlay-muted;
 }
 
 /* Dark mode 404 page */
@@ -210,9 +213,45 @@ body.dark-mode .fancy {
   color: $color-primary;
 }
 
+/* Dark mode about page text and headings */
+body.dark-mode .about {
+  color: $color-dark-text;
+}
+
+body.dark-mode .about h1,
+body.dark-mode .about h2,
+body.dark-mode .about h3,
+body.dark-mode .about h4,
+body.dark-mode .about h5,
+body.dark-mode .about h6 {
+  color: $color-dark-text;
+}
+
+body.dark-mode .about p,
+body.dark-mode .about li {
+  color: $color-dark-text;
+}
+
+body.dark-mode .about .subheading {
+  color: $color-dark-muted;
+}
+
+body.dark-mode .about .handle {
+  color: $color-dark-muted;
+}
+
+body.dark-mode .about a {
+  color: $color-dark-link;
+}
+
+body.dark-mode .about a.writing,
+body.dark-mode .about .fancy {
+  color: $color-primary;
+}
+
 /* Dark mode category badge */
 body.dark-mode .category {
-  color: #fff;
+  color: $color-white;
 }
 
 /* Dark mode figure/figcaption */

@@ -52,7 +52,7 @@
 }
 
 .about {
-  padding-top: 25vh;
+  padding-top: $space-xl;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -60,6 +60,10 @@
   max-width: $content-max-width;
   margin-left: auto;
   margin-right: auto;
+
+  @media screen and (min-width: $breakpoint-md) {
+    padding-top: $space-2xl;
+  }
 }
 
 .about__header {

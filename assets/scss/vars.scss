@@ -60,13 +60,36 @@ $bg-dark-body: #2d2d2d;
 $bg-dark-card: #3a3a3a;
 $bg-dark-code: #1e1e1e;
 $bg-dark-table-header: #3a3a3a;
+$bg-dark-navbar: #1a1a1a;
+$bg-dark-footer: #1a1a1a;
 
+// Dark theme text / accents
 $color-dark-text: #f5f5f5;
 $color-dark-muted: #b0b0b0;
+$color-dark-link: #8ab4f8;
+$color-dark-tag: #cccccc;
+$color-dark-border: #444444;
+$color-dark-quote: #555555;
+
+// Dark theme translucent overlays
+$overlay-light: rgba(255, 255, 255, 0.1);
+$overlay-lighter: rgba(255, 255, 255, 0.05);
+$overlay-yellow: rgba(231, 163, 57, 0.2);
+$overlay-info: rgba(0, 188, 212, 0.15);
+$overlay-warning: rgba(255, 152, 0, 0.15);
+$overlay-error: rgba(244, 67, 54, 0.15);
+$overlay-muted: rgba(155, 155, 155, 0.15);
 
 // === Typography Tokens ===
-$font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-  "Helvetica Neue", Arial, sans-serif;
+$font-primary:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif;
 $font-mono: "Fira Code", monospace;
 
 $base-font-size: 16px;
@@ -116,3 +139,8 @@ $large: $breakpoint-lg;
 // === Max Widths ===
 $content-max-width: 45rem;
 $toc-max-width: 350px;
+
+// === Layout ===
+$navbar-height: 64px;
+$footer-height: 45px;
+$social-icon-size: 1.25rem;

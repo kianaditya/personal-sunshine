@@ -71,6 +71,12 @@ main {
   margin-top: $space-sm;
   display: flex;
   justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.metadata > * {
+  flex-wrap: wrap;
+  row-gap: $space-xs;
 }
 
 .tags-list {
@@ -88,4 +94,18 @@ figcaption {
 
 figure {
   max-width: fit-content;
+}
+
+// === Accessibility utilities ===
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
