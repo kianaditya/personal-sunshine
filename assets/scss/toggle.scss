@@ -18,6 +18,23 @@
   user-select: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-tap-highlight-color: transparent;
+
+  // Reset default button styles so the toggle looks identical to the old input
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  outline: none;
+  box-shadow: none;
+  line-height: 0;
+  text-align: initial;
+}
+
+.js-toggle::-moz-focus-inner {
+  border: 0;
+  padding: 0;
 }
 
 .js-toggle-screenreader-only {
@@ -96,6 +113,10 @@
 }
 
 .js-toggle--focus .js-toggle-thumb {
+  box-shadow: 0px 0px 2px 3px $yellow;
+}
+
+.js-toggle:focus-visible .js-toggle-thumb {
   box-shadow: 0px 0px 2px 3px $yellow;
 }
 
