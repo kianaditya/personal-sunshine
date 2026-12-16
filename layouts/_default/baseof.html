@@ -1,56 +1,75 @@
+{{- /* Compute a non-empty title, with no newlines or indentation */ -}}
+{{- $title := "" }}
+{{- if .IsHome }}
+  {{- $title = .Site.Title }}
+{{- else if .Title }}
+  {{- $title = .Title }}
+{{- else }}
+  {{- $title = humanize .Slug }}
+{{- end }}
+{{- if not $title }}{{- $title = .Site.Title }}{{ end }}
+
+{{- /* Compute the description once, trimmed of whitespace */ -}}
+{{- $description := "" }}
+{{- if .IsHome }}
+  {{- $description = .Site.Params.Description }}
+{{- else if .Description }}
+  {{- $description = .Description }}
+{{- else }}
+  {{- $description = .Summary | plainify | truncate 150 }}
+{{- end }}
+{{- $description = trim $description "\n\r\t " }}
+{{- if not $description }}{{- $description = .Site.Params.Description }}{{ end }}
+
+{{- /* og:locale in underscore form, e.g. en_US */ -}}
+{{- $locale := "" }}
+{{- with .Site.Params.locale }}{{- $locale = replace . "-" "_" }}{{ end }}
+
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
   <head>
-    <title>
-      {{ if .IsHome }}
-        {{ .Site.Title }}
-      {{ else }}
-        {{ if .Title }}{{ .Title }}{{ else }}{{ humanize .Slug }}{{ end }}
-      {{ end }}
-    </title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var stored = null;
+        try {
+          stored = localStorage.getItem("darkMode");
+        } catch (e) {}
+        var dark =
+          stored === "true" ||
+          (stored === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          root.classList.add("dark-mode");
+        }
+      })();
+    </script>
 
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="{{ if .IsHome }}
-        {{ .Site.Params.Description }}
-      {{ else if .Description }}
-        {{ .Page.Params.Description }}
-      {{ else }}
-        {{ .Summary | plainify | truncate 150 }}
-      {{ end }}"
-    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}" />
+
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
 
     {{/* Canonical URL */}}
     <link rel="canonical" href="{{ .Permalink }}" />
 
+    {{/* Fonts */}}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap"
+    />
+
     {{/* Open Graph tags */}}
-    <meta
-      property="og:title"
-      content="{{ if .IsHome }}
-        {{ .Site.Title }}
-      {{ else }}
-        {{ .Title }}
-      {{ end }}"
-    />
-    <meta
-      property="og:description"
-      content="{{ if .IsHome }}
-        {{ .Site.Params.Description }}
-      {{ else if .Description }}
-        {{ .Description }}
-      {{ else }}
-        {{ .Summary | plainify | truncate 150 }}
-      {{ end }}"
-    />
+    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:description" content="{{ $description }}" />
     <meta
       property="og:type"
-      content="{{ if .IsPage }}
-        article
-      {{ else }}
-        website
-      {{ end }}"
+      content="{{ if .IsPage }}article{{ else }}website{{ end }}"
     />
     <meta property="og:url" content="{{ .Permalink }}" />
     <meta property="og:site_name" content="{{ .Site.Title }}" />
@@ -61,30 +80,14 @@
     {{- else }}
       <meta property="og:image" content="{{ "img/og-default.png" | absURL }}" />
     {{- end }}
-    {{- with .Site.Params.locale }}
+    {{- with $locale }}
       <meta property="og:locale" content="{{ . }}" />
-    {{ end }}
+    {{- end }}
 
     {{/* Twitter Card tags */}}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="{{ if .IsHome }}
-        {{ .Site.Title }}
-      {{ else }}
-        {{ .Title }}
-      {{ end }}"
-    />
-    <meta
-      name="twitter:description"
-      content="{{ if .IsHome }}
-        {{ .Site.Params.Description }}
-      {{ else if .Description }}
-        {{ .Description }}
-      {{ else }}
-        {{ .Summary | plainify | truncate 150 }}
-      {{ end }}"
-    />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:description" content="{{ $description }}" />
     {{- if and .IsPage (.Params.images) }}
       <meta name="twitter:image" content="{{ index .Params.images 0 | absURL }}" />
     {{- else if .Site.Params.ogImage }}
@@ -92,27 +95,28 @@
     {{- else }}
       <meta name="twitter:image" content="{{ "img/og-default.png" | absURL }}" />
     {{- end }}
-    {{ with .Site.Params.twitterSite }}
+    {{- with .Site.Params.twitterSite }}
       <meta name="twitter:site" content="{{ . }}" />
-    {{ end }}
-    {{ with .Site.Params.twitterAuthor }}
+    {{- end }}
+    {{- with .Site.Params.twitterAuthor }}
       <meta name="twitter:creator" content="{{ . }}" />
-    {{ end }}
+    {{- end }}
 
     {{ range .AlternativeOutputFormats -}}
-      {{ printf `
-        <link rel="%s" type="%s" href="%s" title="%s" />
-        ` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML
-      }}
+      {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
-    {{ if (.Params.mermaid) }}
-      <!-- MermaidJS support -->
-      {{ partial "seo-schema.html" . }}
-      <script
-        async
-        src="https://unpkg.com/mermaid@8.2.3/dist/mermaid.min.js"
-      ></script>
+
+    {{/* JSON-LD on every page */}}
+    {{ partial "seo-schema.html" . }}
+
+    {{ if .Params.mermaid }}
+      <!-- MermaidJS support: diagrams authored as <div class="mermaid"> -->
+      <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+      </script>
     {{ end }}
+
     {{/* <link rel="webmention" href="{{ .Site.Params.webmention }}" />
     <link rel="pingback" href="https://webmention.io/adityanaik.dev/xmlrpc" />
 
@@ -120,10 +124,14 @@
     <link rel="token_endpoint" href="https://tokens.indieauth.com/token" />
     <link rel="micropub" href="{{ .Site.Params.micropub }}" />
     */}}
-    {{ partial "head.html" }}
+    {{ partial "head.html" . }}
   </head>
 
   <body>
+    <script>
+      if (document.documentElement.classList.contains("dark-mode"))
+        document.body.classList.add("dark-mode");
+    </script>
     {{ partial "header.html" . }}
 
 
