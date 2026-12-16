@@ -1,5 +1,8 @@
 {{ define "main" }}
+  {{ $paginator := .Paginate .Pages }}
   <div class="content">
+    <h1 class="Title">{{ .Title }}</h1>
+
     {{ if .Data.Term }}
       <h6>
         Posts with tag
@@ -7,7 +10,7 @@
       </h6>
     {{ end }}
 
-    {{ range .Pages }}
+    {{ range $paginator.Pages }}
       {{ if .Title }}
         <h3>
           <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -22,6 +25,25 @@
       {{ partial "metadata.html" . }}
     {{ end }}
   </div>
+
+  {{ if gt $paginator.TotalPages 1 }}
+    <nav class="pagination" aria-label="Pagination">
+      {{ if $paginator.HasPrev }}
+        <a class="pagination__prev" href="{{ $paginator.Prev.URL }}">
+          &larr; {{ i18n "prev" | default "Previous" }}
+        </a>
+      {{ end }}
+      <span class="pagination__page">
+        {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}
+      </span>
+      {{ if $paginator.HasNext }}
+        <a class="pagination__next" href="{{ $paginator.Next.URL }}">
+          {{ i18n "next" | default "Next" }} &rarr;
+        </a>
+      {{ end }}
+    </nav>
+  {{ end }}
+
   {{/*  <div class="tags">
     {{ partial "tags-list.html" . }}
   </div>  */}}
