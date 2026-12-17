@@ -51,7 +51,7 @@ main {
   font-family: $font-primary;
   text-decoration: none;
   color: $color-blue;
-  margin-bottom: $space-lg;
+  margin-bottom: 0;
   display: block;
 }
 
@@ -68,7 +68,7 @@ main {
 .metadata {
   font-family: $font-primary;
   font-size: $font-size-sm;
-  margin-top: $space-sm;
+  margin-top: $space-xs;
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
@@ -115,4 +115,18 @@ figure {
   .post-date {
     min-width: 10rem;
   }
+}
+
+// List pages: keep each date and tag row close to its title, and give the next title room.
+.content > h3 {
+  margin-top: $space-xl;
+}
+
+.content > h3:first-of-type {
+  margin-top: $space-md;
+}
+
+// Post pages: breathing room between the date row and the first paragraph.
+.blog__details {
+  margin-bottom: $space-lg;
 }
