@@ -1,5 +1,5 @@
 {{ define "main" }}
-  {{ $sections := site.Params.mainSections | default (slice "blog" "note") }}
+  {{ $sections := site.Params.homeSections | default (slice "blog" "note") }}
   {{ $pages := where site.RegularPages "Section" "in" $sections }}
 
   <h1 class="visually-hidden">
