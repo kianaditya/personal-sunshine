@@ -68,3 +68,7 @@ The navbar is built from the `main` menu:
 
 Edit `assets/scss/style.scss` in your own site to override the theme styles; the
 theme's stylesheet is compiled, minified, and fingerprinted on every build.
+
+## Home timeline
+
+On screens 1100px wide and up, the home page shows a sticky year and month index to the right of the list. Each year opens to show its months with post counts, and each month links to its first post. It needs no setting and is hidden on narrower screens.
