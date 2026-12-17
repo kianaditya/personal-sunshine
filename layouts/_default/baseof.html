@@ -2,6 +2,10 @@
 {{- $title := "" }}
 {{- if .IsHome }}
   {{- $title = .Site.Title }}
+{{- else if eq .Kind "term" }}
+  {{- $title = printf "Posts tagged %s" .Title }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $title = printf "All %s" (lower .Title) }}
 {{- else if .Title }}
   {{- $title = .Title }}
 {{- else }}
@@ -15,6 +19,10 @@
   {{- $description = .Site.Params.Description }}
 {{- else if .Description }}
   {{- $description = .Description }}
+{{- else if eq .Kind "term" }}
+  {{- $description = printf "Posts and notes tagged %s on %s." .Title (.Site.Params.name | default .Site.Title) }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $description = printf "Every topic on %s, with the number of posts and notes for each." (.Site.Params.name | default .Site.Title) }}
 {{- else }}
   {{- $description = .Summary | plainify | truncate 150 }}
 {{- end }}

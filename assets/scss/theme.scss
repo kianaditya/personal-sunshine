@@ -123,18 +123,16 @@ body.dark-mode table td {
 
 /* Dark mode tag badges */
 body.dark-mode .tag__link,
-body.dark-mode .tag__link__list {
-  background: $overlay-light;
-  color: $color-dark-tag;
+body.dark-mode .tag__link__list,
+body.dark-mode .blog__info p {
+  color: $color-dark-muted;
 }
 
 body.dark-mode .tag__link:hover,
-body.dark-mode .tag__link__list:hover {
-  background: $overlay-yellow;
-}
-
+body.dark-mode .tag__link__list:hover,
+body.dark-mode .tag__link:focus-visible,
 body.dark-mode .tag__selected {
-  background: $overlay-yellow;
+  color: $color-yellow;
 }
 
 /* Dark mode pagination */

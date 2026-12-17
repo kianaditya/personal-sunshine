@@ -5,20 +5,21 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: $space-md;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  justify-content: flex-start;
 }
 
 .blog__info {
-  margin-top: $space-sm;
+  margin-top: $space-xs;
   min-width: 0;
 }
 
-.blog__info p {
+.blog__details .blog__info p {
   white-space: nowrap;
-  margin-block-start: 2px;
-  margin-block-end: 2px;
-  font-size: 0.875rem;
+  margin: 0;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  color: $color-grey-500;
 }
 .blog__image > img {
   height: auto;
@@ -170,14 +171,15 @@
 .tags__list {
   padding-left: 0;
   padding-right: 1.5rem;
-  margin: 0rem 0 0;
+  margin: 0;
   list-style: none;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
 }
 
 .tag__item {
-  margin-right: 1rem;
+  margin-right: $space-md;
   display: inline-block;
 
   &:last-child {
@@ -185,45 +187,34 @@
   }
 }
 
-.tag__link {
+// Tags are plain muted text with a hash, so the date, tags and read time read as one quiet line.
+.tag__link,
+.tag__link__list {
   display: inline-block;
   text-decoration: none;
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-  background: color.adjust($green, $lightness: 61%);
-  color: color.adjust($green, $lightness: -20%);
-  font-size: 0.8rem;
+  color: $color-grey-500;
+  font-size: $font-size-sm;
 
-  &:hover {
-    color: $yellow;
-    background: color.adjust($yellow, $lightness: 38%);
+  &::before {
+    content: "#";
+    margin-right: 0.1em;
+    opacity: 0.7;
   }
-}
 
-.tag__link__list {
-  // display: inline-block;
-  text-decoration: none;
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-  background: color.adjust($green, $lightness: 61%);
-  color: color.adjust($green, $lightness: -20%);
-  font-size: 0.8rem;
-
-  &:hover {
-    color: $yellow;
-    background: color.adjust($yellow, $lightness: 38%);
+  &:hover,
+  &:focus-visible {
+    color: $color-amber-text;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }
 
 .tag__selected {
-  text-decoration: none;
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-  color: $yellow;
-  background: color.adjust($yellow, $lightness: 38%);
-  font-size: 1.2rem;
-  margin-top: 0.2em;
-  margin-bottom: 0.2em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: $color-amber-text;
+  font-size: $font-size-base;
+  font-weight: 700;
 }
 
 .gif {
