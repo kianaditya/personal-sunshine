@@ -1,14 +1,13 @@
 {{ define "main" }}
   {{ $sections := site.Params.mainSections | default (slice "blog" "note") }}
   {{ $pages := where site.RegularPages "Section" "in" $sections }}
-  {{ $paginator := .Paginate $pages }}
 
   <h1 class="visually-hidden">
     {{ site.Params.heading | default site.Title }}
   </h1>
 
   <div class="content">
-    {{ range $paginator.Pages }}
+    {{ range $pages }}
       {{ if .Title }}
         <h3>
           <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -24,21 +23,4 @@
     {{ end }}
   </div>
 
-  {{ if gt $paginator.TotalPages 1 }}
-    <nav class="pagination" aria-label="Pagination">
-      {{ if $paginator.HasPrev }}
-        <a class="pagination__prev" href="{{ $paginator.Prev.URL }}">
-          &larr; {{ i18n "prev" | default "Previous" }}
-        </a>
-      {{ end }}
-      <span class="pagination__page">
-        {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}
-      </span>
-      {{ if $paginator.HasNext }}
-        <a class="pagination__next" href="{{ $paginator.Next.URL }}">
-          {{ i18n "next" | default "Next" }} &rarr;
-        </a>
-      {{ end }}
-    </nav>
-  {{ end }}
 {{ end }}
