@@ -1,0 +1,12 @@
+name = "personal-sunshine"
+license = "MIT"
+licenselink = "https://github.com/kianaditya/personal-sunshine/blob/main/LICENSE"
+description = "A minimal, fast personal site theme for Hugo: a paginated home feed, single posts with Prism code highlighting, an about page, and a footer with social icons."
+homepage = "https://github.com/kianaditya/personal-sunshine"
+tags = ["minimal", "personal", "blog", "responsive", "light", "dark"]
+features = ["blog", "pagination", "social icons", "syntax highlighting"]
+min_version = "0.146.0"
+
+[author]
+  name = "Aditya Naik"
+  homepage = "https://adityanaik.dev/"

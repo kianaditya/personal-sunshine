@@ -41,7 +41,7 @@ main {
 }
 
 .post-date {
-  color: $color-yellow;
+  color: $color-amber-text;
   font-size: $font-size-sm;
   align-self: center;
   padding-right: $space-md;
@@ -71,6 +71,12 @@ main {
   margin-top: $space-sm;
   display: flex;
   justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.metadata > * {
+  flex-wrap: wrap;
+  row-gap: $space-xs;
 }
 
 .tags-list {
@@ -88,4 +94,25 @@ figcaption {
 
 figure {
   max-width: fit-content;
+}
+
+// === Accessibility utilities ===
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Line up tag chips in lists when there is room
+@media screen and (min-width: 600px) {
+  .post-date {
+    min-width: 10rem;
+  }
 }

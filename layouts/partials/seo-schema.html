@@ -1,4 +1,2 @@
-<!-- JSON-LD -->
-<script type="application/ld+json">
-{{ partial "seo-schema-body.html" . }}
-</script>
+{{- $body := partial "seo-schema-body.html" . -}}
+{{- printf "<script type=\"application/ld+json\">%s</script>" $body | safeHTML -}}

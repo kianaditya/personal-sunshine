@@ -10,6 +10,7 @@
 .blog__info {
   margin-top: $space-sm;
   margin-left: 20px;
+  min-width: 0;
 }
 
 .blog__info p {
@@ -357,6 +358,12 @@ table {
 
 .post img {
   max-width: fit-content;
+}
+
+/* Post content images must never overflow their container */
+.post__content img {
+  max-width: 100%;
+  height: auto;
 }
 
 .post Blockquote {

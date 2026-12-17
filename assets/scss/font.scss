@@ -1,1 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap');
+// Web fonts are loaded from HTML with a <link> tag
+// (see layouts/partials head) so no remote @import is needed here.
+//
+// Font stacks live in vars.scss ($font-primary, $font-mono).

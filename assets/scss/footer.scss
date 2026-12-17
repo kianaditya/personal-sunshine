@@ -5,7 +5,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  height: 45px;
+  height: $footer-height;
   background: $color-blue;
   padding: $space-sm $space-md;
   position: fixed;
@@ -18,10 +18,50 @@
   margin-top: $space-md;
 }
 
-.h-card {
-  padding: $space-sm;
+.footer__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  color: $color-yellow;
 }
 
-.footer__container {
+.footer__container p {
+  margin: 0;
+}
+
+.footer a {
   color: $color-yellow;
+}
+
+// === Footer social icons ===
+.footer .social-icons {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: 0;
+  margin: 0;
+}
+
+.footer .social-icons__link {
+  display: inline-flex;
+  padding: $space-xs;
+  color: $color-yellow;
+  transition: color $transition-fast;
+}
+
+.footer .social-icons__link:hover,
+.footer .social-icons__link:focus-visible {
+  color: $color-white;
+}
+
+.social-icons__icon {
+  display: block;
+  width: $social-icon-size;
+  height: $social-icon-size;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
 }

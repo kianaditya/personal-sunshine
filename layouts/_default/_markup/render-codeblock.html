@@ -6,5 +6,5 @@
 
 <figure class="highlight">
   {{ with $title }}<figcaption>{{ . }}</figcaption>{{ end }}
-  <pre class="language-{{ $lang }}" {{ with $hl_lines }}data-line="{{ . }}"{{ end }}><code>{{ .Inner | safeHTML }}</code></pre>
+  <pre class="language-{{ $lang }}" {{ with $hl_lines }}data-line="{{ . }}"{{ end }}><code>{{ .Inner }}</code></pre>
 </figure>

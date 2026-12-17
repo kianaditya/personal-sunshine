@@ -3,21 +3,38 @@
 .navbar {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  height: 90px;
+  height: $navbar-height;
   background: $color-blue;
-  padding: 0 $space-xl;
+  padding: 0 $space-lg;
+  gap: $space-sm;
+  box-sizing: border-box;
+  max-width: 100%;
+
+  @media screen and (max-width: $breakpoint-sm) {
+    padding: 0 $space-md;
+    gap: $space-xs;
+  }
 }
 
 .navbar__left {
   font-size: $font-size-xl;
   font-weight: bold;
   font-family: $font-primary;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   a {
     text-decoration: none;
     color: $color-white;
+  }
+
+  @media screen and (max-width: $breakpoint-sm) {
+    font-size: $font-size-lg;
   }
 }
 
@@ -27,7 +44,14 @@
   align-items: center;
   font-family: $font-primary;
   font-size: 0.75rem;
-  gap: 3rem;
+  gap: $space-md;
+  flex-shrink: 0;
+  min-width: 0;
+
+  @media screen and (max-width: $breakpoint-sm) {
+    gap: $space-sm;
+    font-size: 0.7rem;
+  }
 }
 
 .navbar__right a {
@@ -39,6 +63,14 @@
 .navbar__right a:hover {
   text-decoration: underline;
   font-weight: bold;
+}
+
+// Keep the theme toggle tight against the nav links so it never
+// pushes the bar wider than the viewport on small screens.
+.navbar .js-toggle-wrapper {
+  margin-top: 0;
+  margin-right: 0;
+  flex-shrink: 0;
 }
 
 .nav-link {
