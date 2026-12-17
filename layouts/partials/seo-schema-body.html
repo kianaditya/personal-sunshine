@@ -1,12 +1,20 @@
 {{- $authorName := .Site.Params.name | default "Aditya Naik" -}}
-{{- $authorURL := .Site.Params.github | default "https://github.com/kianaditya" -}}
 {{- $siteBaseURL := .Site.BaseURL -}}
 {{- $siteName := .Site.Title -}}
 {{- $siteDesc := .Site.Params.description | default "Aditya Naik full stack developer blog" -}}
 {{- $lang := .Site.Language.Lang | default "en-US" -}}
 
-{{- $publisher := dict "@type" "Person" "name" $authorName "url" $siteBaseURL -}}
-{{- $author := dict "@type" "Person" "name" $authorName "url" $authorURL -}}
+{{- /* One Person entity, with a stable @id, shared by author and publisher. */ -}}
+{{- $sameAs := slice -}}
+{{- range $k := slice "github" "linkedin" "mastodon" "bluesky" "youtube" "gitlab" -}}
+  {{- with index $.Site.Params $k -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+{{- end -}}
+{{- with .Site.Params.twitter -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" $siteBaseURL) "name" $authorName "url" $siteBaseURL -}}
+{{- if $sameAs -}}{{- $person = merge $person (dict "sameAs" $sameAs) -}}{{- end -}}
+{{- with .Site.Params.jobTitle -}}{{- $person = merge $person (dict "jobTitle" .) -}}{{- end -}}
+{{- $publisher := $person -}}
+{{- $author := $person -}}
 
 {{- $schema := dict -}}
 {{- if and (.IsPage) (or (eq .Section "blog") (eq .Section "note")) -}}
