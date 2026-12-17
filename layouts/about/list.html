@@ -2,7 +2,7 @@
   <div class="about">
     <div class="about__header">
       <h1>
-        {{ .Title | default .Params.heading }}<span class="fancy">.</span>
+        {{ .Params.heading | default .Title }}<span class="fancy">.</span>
       </h1>
       <p class="subheading">
         {{ .Params.subheading }}
