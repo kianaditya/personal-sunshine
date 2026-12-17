@@ -256,3 +256,14 @@ body.dark-mode .category {
 body.dark-mode figcaption {
   color: $color-dark-muted;
 }
+
+body.dark-mode .timeline summary,
+body.dark-mode .timeline__year,
+body.dark-mode .timeline__months a {
+  color: $color-dark-muted;
+}
+
+body.dark-mode .timeline__months a:hover,
+body.dark-mode .timeline__months a:focus-visible {
+  color: $color-yellow;
+}

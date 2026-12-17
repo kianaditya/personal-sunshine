@@ -1,0 +1,17 @@
+<nav class="timeline" aria-label="Posts by date">
+  <details open>
+    <summary>Timeline</summary>
+  {{ range .GroupByDate "2006" "desc" }}
+    <p class="timeline__year">{{ .Key }}</p>
+    <ul class="timeline__months">
+      {{ range .Pages.GroupByDate "2006-01" "desc" }}
+        {{ $first := index .Pages 0 }}
+        <li>
+          <a href="#m-{{ .Key }}">{{ $first.Date.Format "Jan" }}</a>
+          <span class="timeline__count">{{ len .Pages }}</span>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+  </details>
+</nav>
