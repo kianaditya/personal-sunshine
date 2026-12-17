@@ -154,27 +154,30 @@ figure {
     justify-self: end;
     position: sticky;
     top: 5rem;
-    margin-top: 2.16rem;
+    margin-top: 1.98rem;
     padding-right: $space-xl;
-    min-width: 8rem;
+    min-width: 11rem;
     font-family: $font-primary;
     font-size: $font-size-sm;
   }
 
   .timeline summary {
+    display: flex;
+    align-items: baseline;
+    gap: $space-sm;
     cursor: pointer;
-    font-weight: 700;
-    color: $color-grey-500;
     list-style: none;
     line-height: 1.8;
+    color: $color-grey-500;
 
     &::-webkit-details-marker {
       display: none;
     }
 
-    &::after {
-      content: "\25BE";
-      margin-left: $space-xs;
+    &::before {
+      content: "\25B8";
+      width: 0.8rem;
+      font-size: $font-size-sm;
     }
 
     &:hover,
@@ -183,23 +186,20 @@ figure {
     }
   }
 
-  .timeline details:not([open]) summary::after {
-    content: "\25B8";
+  .timeline details[open] > summary::before {
+    content: "\25BE";
   }
 
   .timeline__year {
-    margin: $space-sm 0 0;
-    font-weight: 400;
-    color: $color-grey-500;
-    font-size: $font-size-sm;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    min-width: 3rem;
+    font-size: $font-size-base;
+    font-weight: 700;
   }
 
   .timeline__months {
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0 0 $space-sm;
+    padding: 0 0 0 1.6rem;
 
     li {
       display: flex;
@@ -210,7 +210,7 @@ figure {
     a {
       color: $color-grey-500;
       text-decoration: none;
-      min-width: 2.2rem;
+      min-width: 5.5rem;
 
       &:hover,
       &:focus-visible {
