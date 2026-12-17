@@ -4,23 +4,23 @@
     <h1 class="Title">{{ .Title }}</h1>
 
     {{ if .Data.Term }}
-      <h6>
+      <p class="term-label">
         Posts with tag
         <span class="tag__selected">{{ .Data.Term | markdownify }}</span>
-      </h6>
+      </p>
     {{ end }}
 
     {{ range $paginator.Pages }}
       {{ if .Title }}
-        <h3>
+        <h2 class="list-title">
           <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h3>
+        </h2>
       {{ else }}
-        <h3>
+        <h2 class="list-title">
           <a class="title" href="{{ .RelPermalink }}">
             {{ .Summary | plainify | truncate 60 }}
           </a>
-        </h3>
+        </h2>
       {{ end }}
       {{ partial "metadata.html" . }}
     {{ end }}

@@ -7,15 +7,7 @@ $scale: 1.414;
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 95%;
-
-  @media screen and (min-width: $breakpoint-md) {
-    font-size: 100%;
-  }
-
-  @media screen and (min-width: $breakpoint-lg) {
-    font-size: 100%;
-  }
+  font-size: 100%;
 }
 
 h1,
@@ -48,8 +40,21 @@ h4 {
   font-size: math.div($scale, 1.44) * 1rem;
 }
 
-h5 {
+h5,
+.about__header .subheading {
   font-size: math.div($scale, 1.728) * 1rem;
+}
+
+// List page entry titles are h2 for heading order, sized like the old h3.
+.list-title {
+  font-size: math.div($scale, 1.2) * 1rem;
+}
+
+.term-label {
+  margin-top: $leading;
+  margin-bottom: 0;
+  font-size: $font-size-base;
+  font-weight: 700;
 }
 
 p {

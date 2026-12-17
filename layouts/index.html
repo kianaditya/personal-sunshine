@@ -9,15 +9,15 @@
   <div class="content">
     {{ range $pages }}
       {{ if .Title }}
-        <h3>
+        <h2 class="list-title">
           <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h3>
+        </h2>
       {{ else }}
-        <h3>
+        <h2 class="list-title">
           <a class="title" href="{{ .RelPermalink }}">
             {{ .Summary | plainify | truncate 60 }}
           </a>
-        </h3>
+        </h2>
       {{ end }}
       {{ partial "metadata.html" . }}
     {{ end }}

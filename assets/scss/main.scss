@@ -118,11 +118,11 @@ figure {
 }
 
 // List pages: keep each date and tag row close to its title, and give the next title room.
-.content > h3 {
+.content > .list-title {
   margin-top: $space-xl;
 }
 
-.content > h3:first-of-type {
+.content > .list-title:first-of-type {
   margin-top: $space-md;
 }
 
