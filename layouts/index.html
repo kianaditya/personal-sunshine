@@ -6,21 +6,31 @@
     {{ site.Params.heading | default site.Title }}
   </h1>
 
-  <div class="content">
-    {{ range $pages }}
-      {{ if .Title }}
-        <h2 class="list-title">
-          <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h2>
-      {{ else }}
-        <h2 class="list-title">
-          <a class="title" href="{{ .RelPermalink }}">
-            {{ .Summary | plainify | truncate 60 }}
-          </a>
-        </h2>
+  <div class="home-layout">
+    <div class="content">
+      {{ $prev := "" }}
+      {{ range $pages }}
+        {{ $month := .Date.Format "2006-01" }}
+        {{ $anchor := "" }}
+        {{ if ne $month $prev }}
+          {{ $anchor = printf "m-%s" $month }}
+          {{ $prev = $month }}
+        {{ end }}
+        {{ if .Title }}
+          <h2 class="list-title"{{ with $anchor }} id="{{ . }}"{{ end }}>
+            <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+        {{ else }}
+          <h2 class="list-title"{{ with $anchor }} id="{{ . }}"{{ end }}>
+            <a class="title" href="{{ .RelPermalink }}">
+              {{ .Summary | plainify | truncate 60 }}
+            </a>
+          </h2>
+        {{ end }}
+        {{ partial "metadata.html" . }}
       {{ end }}
-      {{ partial "metadata.html" . }}
-    {{ end }}
+    </div>
+    {{ partial "timeline.html" $pages }}
   </div>
 
 {{ end }}
