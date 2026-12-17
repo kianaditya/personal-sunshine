@@ -36,19 +36,19 @@ Or, without modules, clone the theme into `themes/personal-sunshine` and set
 
 ## Site parameters read by the layouts
 
-| Param | Used by | Meaning |
-| --- | --- | --- |
-| `name` | `header.html` | Site name shown in the navbar. |
-| `heading` | `index.html` | Visually hidden home page heading (defaults to `site.Title`). |
-| `mainSections` | `index.html` | Sections listed on the home page (default `["blog", "note"]`). |
-| `iconOrder` | `social-icons.html` | Order/names of social icons (default `Twitter, GitHub, Email, Mastodon, Facebook, GitLab, Instagram, LinkedIn, YouTube`). |
-| `twitter`, `github`, `email`, `linkedin`, `mastodon`, `facebook`, `gitlab`, `instagram`, `youtube` | `social-icons.html` | Profile URLs. A param is rendered only when set; the icon is loaded from `static/svg/<name>.svg`. |
-| `footerContent` | `footer.html` | Raw HTML paragraph rendered above the social icons. |
-| `hideFooter` | `footer.html` | Hide the whole footer. |
-| `hideCopyright` | `footer.html` | Hide the copyright line. |
-| `since` | `footer.html` | Start year of the copyright range. |
-| `author` | `footer.html` | Copyright name. |
-| `commit` | `footer.html` | Repository URL, used with `.GitInfo` to link the commit hash. |
+| Param                                                                                              | Used by             | Meaning                                                                                                                             |
+| -------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                             | `header.html`       | Site name shown in the navbar.                                                                                                      |
+| `heading`                                                                                          | `index.html`        | Visually hidden home page heading (defaults to `site.Title`).                                                                       |
+| `homeSections`                                                                                     | `index.html`        | Sections listed on the home page (default `["blog", "note"]`). Hugo fills `mainSections` on its own, so the theme does not read it. |
+| `iconOrder`                                                                                        | `social-icons.html` | Order/names of social icons (default `Twitter, GitHub, Email, Mastodon, Facebook, GitLab, Instagram, LinkedIn, YouTube`).           |
+| `twitter`, `github`, `email`, `linkedin`, `mastodon`, `facebook`, `gitlab`, `instagram`, `youtube` | `social-icons.html` | Profile URLs. A param is rendered only when set; the icon is loaded from `static/svg/<name>.svg`.                                   |
+| `footerContent`                                                                                    | `footer.html`       | Raw HTML paragraph rendered above the social icons.                                                                                 |
+| `hideFooter`                                                                                       | `footer.html`       | Hide the whole footer.                                                                                                              |
+| `hideCopyright`                                                                                    | `footer.html`       | Hide the copyright line.                                                                                                            |
+| `since`                                                                                            | `footer.html`       | Start year of the copyright range.                                                                                                  |
+| `author`                                                                                           | `footer.html`       | Copyright name.                                                                                                                     |
+| `commit`                                                                                           | `footer.html`       | Repository URL, used with `.GitInfo` to link the commit hash.                                                                       |
 
 Page parameters used by `layouts/about/list.html`: `title` (or `heading`),
 `subheading`, and `handle` (rendered as `@handle`).

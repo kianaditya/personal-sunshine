@@ -4,9 +4,9 @@
       <h1>
         {{ .Title | default .Params.heading }}<span class="fancy">.</span>
       </h1>
-      <h5 class="subheading">
+      <p class="subheading">
         {{ .Params.subheading }}
-      </h5>
+      </p>
     </div>
     {{ if .Params.handle }}
       <span class="handle">@{{ .Params.handle }}</span>
