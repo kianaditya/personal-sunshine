@@ -109,7 +109,7 @@
 
 .js-toggle--checked .js-toggle-thumb {
   transform: translateX(26px);
-  border-color: #19ab27;
+  border-color: $color-toggle-active;
 }
 
 .js-toggle--focus .js-toggle-thumb {

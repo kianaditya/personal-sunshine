@@ -12,7 +12,7 @@ html {
 
 body {
   background-color: $bg-body;
-  color: #333;
+  color: $color-body-text;
   font-size: 100%;
   line-height: $leading;
   margin: 0 auto;
@@ -136,7 +136,7 @@ figure {
   display: none;
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: $breakpoint-home-grid) {
   .home-layout {
     display: grid;
     grid-template-columns: 1fr minmax(0, $content-max-width) 1fr;
@@ -154,7 +154,7 @@ figure {
     justify-self: end;
     position: sticky;
     top: 5rem;
-    margin-top: 1.98rem;
+    margin-top: $space-xl;
     padding-right: $space-xl;
     min-width: 11rem;
     font-family: $font-primary;

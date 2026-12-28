@@ -32,12 +32,12 @@
   align-items: center;
 }
 .category {
-  padding: 5px 5px;
-  background: #f07979;
-  font-size: 12px;
-  border-radius: 5px;
+  padding: $space-xs;
+  background: $color-category-bg;
+  font-size: $font-size-sm;
+  border-radius: $radius-lg;
   width: auto;
-  margin-right: 5px;
+  margin-right: $space-xs;
 }
 
 .content img {
@@ -50,15 +50,15 @@
 .section {
   flex-grow: 1;
   min-width: 0;
-  margin-bottom: 2rem;
-  padding: 1rem;
+  margin-bottom: $space-xl;
+  padding: $space-md;
 }
 
 .post {
   width: 100%;
   font-family: "Inter";
   font-size: 1rem;
-  max-width: 45rem;
+  max-width: $content-max-width;
   margin: 0 auto;
   p {
     font-size: inherit;
@@ -69,7 +69,7 @@
   h2,
   h3 {
     position: relative;
-    padding-top: 10px;
+    padding-top: $space-sm;
     font-family: "Inter";
 
     .anchor {
@@ -107,8 +107,8 @@
 }
 
 #post__title {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: $space-sm;
+  margin-bottom: $space-sm;
   font-family: "Inter";
   font-size: 2em;
   a {
@@ -118,17 +118,17 @@
 
 .post__date {
   color: $grey;
-  font-size: 0.8rem;
+  font-size: $font-size-sm;
 }
 
 .post__footer {
-  padding-top: 3rem;
+  padding-top: $space-3xl;
 }
 
 .note__footer {
   width: 40%;
-  padding-top: 3rem;
-  padding-bottom: 1rem;
+  padding-top: $space-3xl;
+  padding-bottom: $space-md;
   position: absolute;
   text-align: center;
   bottom: 0;
@@ -139,7 +139,7 @@
   position: sticky;
   align-self: start;
   top: 3rem;
-  max-width: 350px;
+  max-width: $toc-max-width;
 
   // @media screen and (max-width: $tocBreakpoint) {
   //   display: none;
@@ -218,7 +218,7 @@
 }
 
 .gif {
-  margin-top: 1.5rem;
+  margin-top: $space-lg;
 
   img {
     max-width: 375px;
@@ -228,7 +228,7 @@
 .pagination {
   display: flex;
   flex-direction: column;
-  margin-top: 1.5rem;
+  margin-top: $space-lg;
 
   @media screen and (min-width: 600px) {
     flex-direction: row;
@@ -242,7 +242,7 @@
   flex-direction: column;
 
   &:nth-child(2) {
-    margin-top: 1.5rem;
+    margin-top: $space-lg;
   }
 
   @media screen and (min-width: 600px) {
@@ -323,8 +323,8 @@ table {
 }
 
 .block {
-  margin: 1.5em 10px;
-  padding: 0.25em 10px;
+  margin: $space-lg $space-sm;
+  padding: $space-xs $space-sm;
   p {
     margin: 0.1rem;
     font-style: italic;
@@ -360,6 +360,13 @@ table {
   height: auto;
 }
 
+/* Long code lines scroll inside the column instead of clipping the page */
+pre,
+.highlight {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .post Blockquote {
   &::before {
     font-size: 4em;
@@ -367,8 +374,8 @@ table {
     margin-left: -0.42em;
     color: color.adjust($baseColor, $lightness: -33%);
   }
-  margin: 1.5em 10px;
-  padding: 0.25em 10px;
+  margin: $space-lg $space-sm;
+  padding: $space-xs $space-sm;
   p {
     margin: 0.1rem;
     font-style: italic;
