@@ -1,9 +1,10 @@
 @use "vars" as *;
 
-// The layout <header> only wraps the navbar; without this it becomes the
+// The layout header only wraps the navbar; without this it becomes the
 // sticky element's containing block and, being navbar-height tall, prevents
 // any sticking. display:contents makes the navbar stick against the viewport.
-header {
+// Scoped by class so a <header> inside post content is never affected.
+.site-header {
   display: contents;
 }
 
