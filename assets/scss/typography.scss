@@ -16,16 +16,17 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: $leading;
+  margin-top: $leading * 1rem;
   margin-bottom: 0;
-  line-height: $leading;
+  line-height: 1.2;
   font-family: $font-primary;
+  font-weight: 600;
 }
 
 h1 {
   font-size: 1.5 * $scale * 1rem;
   line-height: 1.25;
-  margin-top: 1.5 * $leading;
+  margin-top: 1.5 * $leading * 1rem;
 }
 
 h2 {
@@ -37,12 +38,12 @@ h3 {
 }
 
 h4 {
-  font-size: math.div($scale, 1.44) * 1rem;
+  font-size: $font-size-md;
 }
 
 h5,
 .about__header .subheading {
-  font-size: math.div($scale, 1.728) * 1rem;
+  font-size: $font-size-base;
 }
 
 // List page entry titles are h2 for heading order, sized like the old h3.
@@ -51,23 +52,23 @@ h5,
 }
 
 .term-label {
-  margin-top: $leading;
+  margin-top: $leading * 1rem;
   margin-bottom: 0;
   font-size: $font-size-base;
   font-weight: 700;
 }
 
 p {
-  margin-top: $leading;
+  margin-top: $leading * 1rem;
   margin-bottom: 0;
   line-height: $leading;
 }
 
 ul,
 ol {
-  padding-left: $leading;
-  margin-top: $leading;
-  margin-bottom: $leading;
+  padding-left: $leading * 1rem;
+  margin-top: $leading * 1rem;
+  margin-bottom: $leading * 1rem;
 
   li {
     line-height: $leading;
@@ -94,8 +95,8 @@ blockquote {
     color: color.adjust($color-white, $lightness: -7%);
   }
 
-  margin-top: $leading;
-  margin-bottom: $leading;
+  margin-top: $leading * 1rem;
+  margin-bottom: $leading * 1rem;
   line-height: $leading;
   color: $color-black;
 
