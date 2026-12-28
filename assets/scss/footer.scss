@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   gap: $space-sm;
-  color: $color-yellow;
+  color: $color-on-surface;
 }
 
 .footer__container p {
@@ -32,7 +32,7 @@
 }
 
 .footer a {
-  color: $color-yellow;
+  color: $color-on-surface;
 }
 
 // === Footer social icons ===
@@ -47,7 +47,7 @@
 .footer .social-icons__link {
   display: inline-flex;
   padding: $space-xs;
-  color: $color-yellow;
+  color: $color-on-surface;
   transition: color $transition-fast;
 }
 
