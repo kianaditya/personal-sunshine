@@ -135,10 +135,9 @@ figure {
 }
 
 .post-month:target {
-  background: color.adjust($bg-body, $lightness: -3%);
-  border-radius: $radius-lg;
-  // Left accent bar via inset shadow — no box outline, no layout shift.
-  box-shadow: inset 4px 0 0 0 $color-info;
+  // Left accent bar only (no box/tint), richer gold, with breathing room.
+  border-left: 4px solid $color-yellow;
+  padding-left: $space-md;
 }
 
 .post-month:target > .list-title > .title {
