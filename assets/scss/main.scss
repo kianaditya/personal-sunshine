@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "vars" as *;
 
 html {
@@ -125,6 +126,23 @@ figure {
 
 .content > .list-title:first-of-type {
   margin-top: $space-md;
+}
+
+// Highlight the month picked from the timeline. Pure CSS :target — the
+// timeline link's #m-YYYY-MM anchor targets the month section, no JS needed.
+.post-month {
+  scroll-margin-top: 5rem;
+}
+
+.post-month:target {
+  background: color.adjust($bg-body, $lightness: -3%);
+  border-radius: $radius-lg;
+  outline: 1px solid $color-amber-text;
+  outline-offset: -1px;
+}
+
+.post-month:target > .list-title > .title {
+  color: $color-amber-text;
 }
 
 // Post pages: breathing room between the date row and the first paragraph.
