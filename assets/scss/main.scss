@@ -137,8 +137,8 @@ figure {
 .post-month:target {
   background: color.adjust($bg-body, $lightness: -3%);
   border-radius: $radius-lg;
-  outline: 1px solid $color-amber-text;
-  outline-offset: -1px;
+  // Left accent bar via inset shadow — no box outline, no layout shift.
+  box-shadow: inset 4px 0 0 0 $color-info;
 }
 
 .post-month:target > .list-title > .title {
