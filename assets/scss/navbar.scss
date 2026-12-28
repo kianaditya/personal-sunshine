@@ -77,6 +77,8 @@
 // Keep the theme toggle tight against the nav links so it never
 // pushes the bar wider than the viewport on small screens.
 .navbar .js-toggle-wrapper {
+  display: flex;
+  align-items: center;
   margin-top: 0;
   margin-right: 0;
   flex-shrink: 0;

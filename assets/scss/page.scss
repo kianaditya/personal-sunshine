@@ -106,6 +106,20 @@
   }
 }
 
+// Minimalist emphasis: green underline on in-post body links.
+// Scoped to .page-text so the title, metadata, tags and TOC stay untouched.
+.page-text a {
+  color: $color-blue;
+  text-decoration: underline;
+  text-decoration-color: $color-blue;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: $color-amber-text;
+    text-decoration-color: $color-amber-text;
+  }
+}
+
 #post__title {
   margin-top: $space-sm;
   margin-bottom: $space-sm;
