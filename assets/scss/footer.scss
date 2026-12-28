@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   height: $footer-height;
-  background: $color-blue;
+  background: transparent;
   padding: $space-sm $space-md;
   position: fixed;
   left: 0;
@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   gap: $space-sm;
-  color: $color-yellow;
+  color: $color-grey-400;
 }
 
 .footer__container p {
@@ -32,7 +32,9 @@
 }
 
 .footer a {
-  color: $color-yellow;
+  color: $color-blue;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 // === Footer social icons ===
@@ -47,13 +49,13 @@
 .footer .social-icons__link {
   display: inline-flex;
   padding: $space-xs;
-  color: $color-yellow;
+  color: $color-grey-400;
   transition: color $transition-fast;
 }
 
 .footer .social-icons__link:hover,
 .footer .social-icons__link:focus-visible {
-  color: $color-white;
+  color: $color-blue;
 }
 
 .social-icons__icon {

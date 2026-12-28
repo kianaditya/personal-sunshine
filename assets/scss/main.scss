@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "vars" as *;
 
 html {
@@ -12,7 +13,7 @@ html {
 
 body {
   background-color: $bg-body;
-  color: #333;
+  color: $color-body-text;
   font-size: 100%;
   line-height: $leading;
   margin: 0 auto;
@@ -21,7 +22,8 @@ body {
 
 .content {
   margin-bottom: $space-xl;
-  padding: $space-md $space-xl 0;
+  // Bottom padding clears the fixed footer so the last item is never hidden.
+  padding: $space-md $space-xl calc(#{$footer-height} + #{$space-xl});
   flex: 1;
   max-width: $content-max-width;
   margin-left: auto;
@@ -50,14 +52,14 @@ main {
 .title {
   font-family: $font-primary;
   text-decoration: none;
-  color: $color-blue;
+  color: $color-title;
   margin-bottom: 0;
   display: block;
 }
 
 .summary {
   font-family: $font-primary;
-  color: $color-blue;
+  color: $color-title;
 }
 
 .summary-text {
@@ -126,6 +128,22 @@ figure {
   margin-top: $space-md;
 }
 
+// Highlight the month picked from the timeline. Pure CSS :target — the
+// timeline link's #m-YYYY-MM anchor targets the month section, no JS needed.
+.post-month {
+  scroll-margin-top: 5rem;
+}
+
+.post-month:target {
+  // Left accent bar only (no box/tint), richer gold, with breathing room.
+  border-left: 4px solid $color-yellow;
+  padding-left: $space-md;
+}
+
+.post-month:target > .list-title > .title {
+  color: $color-amber-text;
+}
+
 // Post pages: breathing room between the date row and the first paragraph.
 .blog__details {
   margin-bottom: $space-lg;
@@ -136,7 +154,7 @@ figure {
   display: none;
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: $breakpoint-home-grid) {
   .home-layout {
     display: grid;
     grid-template-columns: 1fr minmax(0, $content-max-width) 1fr;
@@ -154,7 +172,7 @@ figure {
     justify-self: end;
     position: sticky;
     top: 5rem;
-    margin-top: 1.98rem;
+    margin-top: $space-xl;
     padding-right: $space-xl;
     min-width: 11rem;
     font-family: $font-primary;

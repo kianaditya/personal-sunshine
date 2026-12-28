@@ -9,6 +9,7 @@ code[class*="language-"],
 pre[class*="language-"] {
   color: #657b83; /* base00 */
   font-family: $font-mono;
+  font-variant-ligatures: none;
   font-size: 1em;
   text-align: left;
   white-space: pre;
@@ -64,7 +65,7 @@ pre[class*="language-"] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #93a1a1; /* base1 */
+  color: #586e75; /* base01 — darkened from #93a1a1 for AA contrast on light bg */
 }
 
 .token.punctuation {
@@ -108,7 +109,7 @@ pre[class*="language-"] {
 
 .token.function,
 .token.class-name {
-  color: #b58900; /* yellow */
+  color: #8a6d00; /* yellow — darkened from #b58900 for AA contrast on light bg */
 }
 
 .token.regex,
@@ -192,5 +193,5 @@ body.dark-mode .token.class-name {
 body.dark-mode .token.regex,
 body.dark-mode .token.important,
 body.dark-mode .token.variable {
-  color: #cb4b16; /* orange */
+  color: #e0602e; /* orange — lightened from #cb4b16 for AA contrast on dark bg */
 }

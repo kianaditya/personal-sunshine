@@ -77,6 +77,21 @@
       // Only write to storage once the user has interacted
       setStoredPreference(next);
     });
+
+    // Follow OS theme changes live, but only while the user has not chosen manually.
+    if (window.matchMedia) {
+      var mql = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSchemeChange = function (e) {
+        if (getStoredPreference() === null) {
+          applyDarkMode(e.matches);
+        }
+      };
+      if (mql.addEventListener) {
+        mql.addEventListener('change', onSchemeChange);
+      } else if (mql.addListener) {
+        mql.addListener(onSchemeChange);
+      }
+    }
   })();
 </script>
 
