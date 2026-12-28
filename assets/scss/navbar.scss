@@ -1,13 +1,27 @@
 @use "vars" as *;
 
+// The layout <header> only wraps the navbar; without this it becomes the
+// sticky element's containing block and, being navbar-height tall, prevents
+// any sticking. display:contents makes the navbar stick against the viewport.
+header {
+  display: contents;
+}
+
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   height: $navbar-height;
-  background: transparent;
+  // Frosted glass: stays light/minimalist but keeps text legible as the
+  // list scrolls underneath. Dark-mode tint at the bottom of this file.
+  background: rgba(252, 252, 252, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid $color-grey-200;
   padding: 0 $space-lg;
   gap: $space-sm;
@@ -83,7 +97,6 @@
   margin-right: 0;
   flex-shrink: 0;
 }
-
 .nav-link {
   color: $color-title;
   font-size: $font-size-lg;

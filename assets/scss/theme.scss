@@ -11,9 +11,9 @@ body.dark-mode main {
   color: $color-dark-text;
 }
 
-/* Dark mode navbar */
+/* Dark mode navbar — frosted tint to match the light sticky header */
 body.dark-mode .navbar {
-  background: $bg-dark-navbar;
+  background: rgba(45, 45, 45, 0.82);
 }
 
 body.dark-mode .name {
