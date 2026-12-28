@@ -360,6 +360,14 @@ table {
   height: auto;
 }
 
+/* Standalone images (Hugo wraps them in <figure>) keep their aspect ratio.
+   Beats `.post img { max-width: fit-content }` on specificity. */
+.post figure img,
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Long code lines scroll inside the column instead of clipping the page */
 pre,
 .highlight {

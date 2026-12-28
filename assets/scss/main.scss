@@ -21,7 +21,8 @@ body {
 
 .content {
   margin-bottom: $space-xl;
-  padding: $space-md $space-xl 0;
+  // Bottom padding clears the fixed footer so the last item is never hidden.
+  padding: $space-md $space-xl calc(#{$footer-height} + #{$space-xl});
   flex: 1;
   max-width: $content-max-width;
   margin-left: auto;
