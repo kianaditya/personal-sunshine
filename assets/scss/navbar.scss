@@ -7,7 +7,8 @@
   align-items: center;
   justify-content: space-between;
   height: $navbar-height;
-  background: $color-blue;
+  background: transparent;
+  border-bottom: 1px solid $color-grey-200;
   padding: 0 $space-lg;
   gap: $space-sm;
   box-sizing: border-box;
@@ -30,7 +31,13 @@
 
   a {
     text-decoration: none;
-    color: $color-white;
+    color: $color-title;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: $color-blue;
+      text-underline-offset: 3px;
+    }
   }
 
   @media screen and (max-width: $breakpoint-sm) {
@@ -56,12 +63,14 @@
 
 .navbar__right a {
   text-decoration: none;
-  color: $color-white;
+  color: $color-title;
   transition: all $transition-fast;
 }
 
 .navbar__right a:hover {
   text-decoration: underline;
+  text-decoration-color: $color-blue;
+  text-underline-offset: 3px;
   font-weight: bold;
 }
 
@@ -74,7 +83,7 @@
 }
 
 .nav-link {
-  color: $color-on-surface;
+  color: $color-title;
   font-size: $font-size-lg;
   font-weight: 400;
   text-decoration: none;
